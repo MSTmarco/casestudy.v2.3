@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÖRNTEC — Technical Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #ffffff;
+  --ink-2:  #e8e4dc;
+  --ink-3:  #b8c4d0;
+  --bg:     #0d1625;
+  --paper:  #0a1020;
+  --rule:   rgba(255,255,255,.10);
+  --rule-l: rgba(255,255,255,.06);
+
+  --blue:   #4a88e8;
+  --blue-l: #6aaaf8;
+  --blue-xl:rgba(74,136,232,.12);
+  --gold:   #d4a030;
+  --gold-xl:rgba(212,160,48,.12);
+  --green:  #3aaa6a;
+  --green-xl:rgba(58,170,106,.12);
+  --red:    #e07070;
+  --amber:  #d09050;
+
+  --f: 'Barlow', system-ui, sans-serif;
+  --fc: 'Barlow Condensed', 'Barlow', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+
+  --w: 1040px;
+  --pad: 60px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--f);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: rgba(255,255,255,.05);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  body { background: #0d1625; }
+  .page { background: #0d1625 !important; page-break-after: always; break-after: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ── Page shell ─────────────────────────────────────────────────── */
+.page { background: #0d1625 !important;
+  background: rgba(255,255,255,.03);
+  min-height: 100vh;
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+}
+
+.w {
+  max-width: var(--w);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ── Page chrome ────────────────────────────────────────────────── */
+.pg-top {
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 44px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.pg-top-n { color: #b8c4d0 !important;
+  font-family: var(--fm);
+  font-size: 9.5px;
+  color: var(--ink-3);
+  letter-spacing: .06em;
+}
+.pg-top-title {
+  font-family: var(--fc);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.pg-top-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--rule);
+  flex-shrink: 0;
+}
+.pg-top-sub { color: #b8c4d0 !important;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 300;
+  margin-left: auto;
+}
+
+.pg-bot {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  border-top: 1px solid var(--rule);
+  padding: 11px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pg-bot-wm { color: #b8c4d0 !important;
+  font-family: var(--fc);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.pg-bot-label { color: #b8c4d0 !important;
+  font-family: var(--fm);
+  font-size: 8px;
+  color: var(--ink-3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.pg-bot-n { color: #b8c4d0 !important;
+  font-family: var(--fm);
+  font-size: 9px;
+  color: var(--ink-3);
+}
+
+/* ── Section eyebrow ────────────────────────────────────────────── */
+.ey {
+  font-family: var(--fm);
+  font-size: 8.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: block;
+  margin-bottom: 10px;
+}
+.ey.gold  { color: var(--gold);  }
+.ey.muted { color: var(--ink-3); }
+.ey.green { color: var(--green); }
+
+/* ── Typography ─────────────────────────────────────────────────── */
+.section-h {
+  font-family: var(--fc);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--ink);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.body-text { color: #dde0e6 !important;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.pull { color: #ffffff !important;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.5;
+  border-left: 2px solid var(--blue);
+  padding-left: 16px;
+  margin: 0 0 20px;
+}
+
+/* ── Stat strip ─────────────────────────────────────────────────── */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule-l);
+  font-size: 12.5px;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-k { color: #b8c4d0; font-weight: 300; }
+.stat-v { font-family: var(--fm); font-size: 11px; color: var(--ink); }
+
+/* ── Horizontal bar ─────────────────────────────────────────────── */
+.bar { height: 4px; background: var(--rule-l); border-radius: 1px; overflow: hidden; margin-top: 4px; }
+.bar-f { height: 100%; border-radius: 1px; }
+
+/* ── Group header ───────────────────────────────────────────────── */
+.grp {
+  font-family: var(--fm);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 4px;
+}
+.grp::after { content: ''; flex: 1; height: 1px; background: var(--rule-l); }
+
+/* ── Sensor / valve rows ────────────────────────────────────────── */
+.s-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--rule-l);
+  font-size: 11.5px;
+  align-items: baseline;
+}
+.s-tag  { font-family: var(--fm); font-size: 9.5px; font-weight: 500; }
+.s-desc { color: #c8d4de; font-weight: 300; }
+
+.v-row { padding: 4px 0 6px; border-bottom: 1px solid var(--rule-l); }
+.v-tag  { font-family: var(--fm); font-size: 9px; font-weight: 500; margin-bottom: 1px; }
+.v-name { font-size: 11.5px; color: #dde0e6; }
+.v-note { font-size: 10.5px; color: #b8c4d0; font-weight: 300; }
+
+/* ── Badge ──────────────────────────────────────────────────────── */
+.bd {
+  display: inline-block;
+  font-family: var(--fm);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  padding: 2px 6px;
+  border: 1px solid;
+  border-radius: 1px;
+  white-space: nowrap;
+}
+.bd-crit  { color: var(--red);   border-color: rgba(122,26,26,.25);  background: rgba(224,112,112,.10); }
+.bd-high  { color: var(--amber); border-color: rgba(122,60,10,.25);  background: rgba(208,144,80,.10); }
+.bd-med   { color: #6b5010;      border-color: rgba(122,80,10,.2);   background: rgba(208,180,60,.10); }
+.bd-low   { color: var(--ink-3); border-color: var(--rule);          background: rgba(255,255,255,.05); }
+.bd-blue  { color: var(--blue);  border-color: rgba(26,74,140,.2);   background: var(--blue-xl); }
+.bd-gold  { color: var(--gold);  border-color: rgba(122,92,14,.2);   background: var(--gold-xl); }
+.bd-green { color: var(--green); border-color: rgba(26,82,48,.2);    background: var(--green-xl); }
+
+/* ── Fault table ────────────────────────────────────────────────── */
+.ftbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ftbl thead tr {
+  background: rgba(255,255,255,.05);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.ftbl th {
+  font-family: var(--fm);
+  font-size: 7.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  font-weight: 400;
+  padding: 7px 10px;
+  text-align: left;
+}
+.ftbl td { padding: 7px 10px; border-bottom: 1px solid var(--rule-l); vertical-align: middle; }
+.ftbl tr:last-child td { border-bottom: none; }
+.ftbl .fc { font-family: var(--fm); font-size: 10px; color: var(--blue); font-weight: 500; }
+.ftbl .fn { font-weight: 500; font-size: 12.5px; }
+.ftbl .fr { font-family: var(--fm); font-size: 9px; color: var(--ink-3); display: block; margin-top: 1px; }
+.ftbl .fp { font-family: var(--fm); font-size: 11px; font-weight: 500; }
+
+/* ── Step card ──────────────────────────────────────────────────── */
+.step {
+  border: 1px solid var(--rule);
+  border-top: 2px solid;
+  padding: 20px 18px 16px;
+  background: rgba(255,255,255,.03);
+}
+.step.bl { border-top-color: var(--blue); }
+.step.gd { border-top-color: var(--gold); }
+.step.gr { border-top-color: var(--green); }
+.step-n {
+  font-family: var(--fm);
+  font-size: 9px;
+  letter-spacing: .06em;
+  margin-bottom: 7px;
+}
+.step.bl .step-n { color: var(--blue); }
+.step.gd .step-n { color: var(--gold); }
+.step.gr .step-n { color: var(--green); }
+.step-t { font-weight: 600; font-size: 13px; margin-bottom: 7px; color: var(--ink); }
+.step-b { font-size: 11.5px; color: #c8d4de; font-weight: 300; line-height: 1.6; }
+.step-tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ── Arch card ──────────────────────────────────────────────────── */
+.arch {
+  border: 1px solid var(--rule);
+  border-top: 2px solid;
+  padding: 24px 20px;
+  background: rgba(255,255,255,.03);
+  display: flex;
+  flex-direction: column;
+}
+.arch.l1 { border-top-color: var(--blue); }
+.arch.l2 { border-top-color: #b88a20; }
+.arch.l3 { border-top-color: var(--green); }
+.arch-ln {
+  font-family: var(--fm);
+  font-size: 8.5px;
+  letter-spacing: .1em;
+  margin-bottom: 10px;
+}
+.arch.l1 .arch-ln { color: var(--blue); }
+.arch.l2 .arch-ln { color: var(--gold); }
+.arch.l3 .arch-ln { color: var(--green); }
+.arch-h {
+  font-family: var(--fc);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.arch-s {
+  font-family: var(--fm);
+  font-size: 8.5px;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+  margin-bottom: 12px;
+}
+.arch-tl { color: #dde0e6 !important;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-2);
+  font-weight: 300;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule-l);
+}
+.arch-b { color: #c8d4de !important;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  font-weight: 300;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.arch-d { border-top: 1px solid var(--rule-l); padding-top: 14px; display: grid; gap: 8px; }
+.arch-dr { display: grid; grid-template-columns: 72px 1fr; gap: 6px; font-size: 11px; }
+.arch-dk { font-family: var(--fm); font-size: 7.5px; color: var(--ink-3); padding-top: 2px; letter-spacing: .06em; }
+.arch-dv { color: #dde0e6; }
+.arch.l1 .arch-dv.hi { color: var(--blue); font-weight: 500; }
+.arch.l2 .arch-dv.hi { color: var(--gold); font-weight: 500; }
+.arch.l3 .arch-dv.hi { color: var(--green); font-weight: 500; }
+
+/* ── KPI number ─────────────────────────────────────────────────── */
+.kn { display: flex; align-items: baseline; gap: 3px; line-height: 1; }
+.kn-v { font-family: var(--fc); font-weight: 600; }
+.kn-u { font-family: var(--fm); font-size: 12px; color: #b8c4d0; font-weight: 400; }
+.k-l  { font-weight: 600; font-size: 12px; color: var(--ink); margin: 5px 0 3px; }
+.k-n  { font-size: 11px; color: #b8c4d0; font-weight: 300; line-height: 1.5; }
+
+/* ── Impact table ───────────────────────────────────────────────── */
+.itbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.itbl thead tr { background: rgba(255,255,255,.05); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.itbl th { font-family: var(--fm); font-size: 7.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; padding: 7px 10px; text-align: left; }
+.itbl td { padding: 8px 10px; border-bottom: 1px solid var(--rule-l); vertical-align: middle; }
+.itbl tr:last-child td { border-bottom: none; }
+
+/* ── Regime code ────────────────────────────────────────────────── */
+.regime {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--blue);
+  padding: 10px 13px;
+  font-family: var(--fm);
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: .04em;
+  margin-top: 8px;
+}
+
+/* ── Grid helpers ───────────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.col { border-left: 1px solid var(--rule); padding-left: 40px; }
+/* ── Light pages (slides 2–7) ──────────────────────────────── */
+.light {
+  background: #ffffff !important;
+  --ink:    #0a0a0a;
+  --ink-2:  #0a0a0a;
+  --ink-3:  #0a0a0a;
+  --bg:     #ffffff;
+  --paper:  #f4f2ed;
+  --rule:   #d0ccc4;
+  --rule-l: #e4e0d8;
+  --blue:   #1a4a8c;
+  --blue-l: #2d6bbf;
+  --blue-xl:#e8eef8;
+  --gold:   #7a5c0e;
+  --gold-xl:#f5edd6;
+  --green:  #1a5230;
+  --green-xl:#e2ede8;
+  --red:    #7a1a1a;
+  --amber:  #7a3c0a;
+}
+.light .pg-top-n,
+.light .pg-top-title,
+.light .pg-top-sub,
+.light .pg-bot-wm,
+.light .pg-bot-label,
+.light .pg-bot-n { color: #0a0a0a !important; }
+.light .pg-top-title { color: #0a0a0a !important; }
+.light .ey { color: #1a4a8c; }
+.light .ey.gold  { color: #7a5c0e; }
+.light .ey.muted { color: #0a0a0a; }
+.light .pull { color: #0a0a0a !important; border-left-color: #1a4a8c; }
+.light .body-text { color: #0a0a0a !important; }
+.light .stat-k { color: #0a0a0a; }
+.light .stat-v { color: #0a0a0a; }
+.light .s-desc { color: #0a0a0a; }
+.light .v-name { color: #0a0a0a; }
+.light .v-note  { color: #0a0a0a; }
+.light .grp { color: inherit; }
+.light .grp::after { background: #d0ccc4; }
+.light .section-h { color: #0a0a0a; }
+.light .step { background: #ffffff; }
+.light .step-t { color: #0a0a0a; }
+.light .step-b { color: #0a0a0a !important; }
+.light .arch { background: #ffffff; }
+.light .arch-h { color: #0a0a0a; }
+.light .arch-s { color: #0a0a0a; }
+.light .arch-tl { color: #0a0a0a !important; }
+.light .arch-b  { color: #0a0a0a !important; }
+.light .arch-dk { color: #0a0a0a; }
+.light .arch-dv { color: #0a0a0a; }
+.light .ftbl th { background: #f4f2ed; color: #0a0a0a; }
+.light .ftbl td { border-bottom-color: #e4e0d8; color: #0a0a0a; }
+.light .ftbl .fn { color: #0a0a0a; }
+.light .ftbl .fr { color: #0a0a0a; }
+.light .ftbl .fp { color: #0a0a0a; }
+.light .ftbl .fc { color: #1a4a8c; }
+.light .itbl thead tr { background: #f4f2ed; }
+.light .itbl th { color: #0a0a0a; }
+.light .itbl td { border-bottom-color: #e4e0d8; color: #0a0a0a; }
+.light .k-l { color: #0a0a0a; }
+.light .kn-u { color: #0a0a0a; }
+.light .k-n  { color: #0a0a0a; }
+.light .arch-dv.hi { font-weight: 500; }
+.light .arch.l1 .arch-dv.hi { color: #1a4a8c; }
+.light .arch.l2 .arch-dv.hi { color: #7a5c0e; }
+.light .arch.l3 .arch-dv.hi { color: #1a5230; }
+.light .regime { background: #f4f2ed; border-left-color: #1a4a8c; color: #1a4a8c; }
+.light .bd-crit { background: #fdf2f2; color: #7a1a1a; }
+.light .bd-high { background: #fdf5ee; color: #7a3c0a; }
+.light .bd-med  { background: #fdfaee; color: #6b5010; }
+.light .bd-low  { background: #f4f2ed; color: #0a0a0a; }
+.light .bd-blue { background: #e8eef8; color: #1a4a8c; }
+.light .bd-gold { background: #f5edd6; color: #7a5c0e; }
+.light .bd-green{ background: #e2ede8; color: #1a5230; }
+.light .bar { background: #e4e0d8; }
+.light .pg-top { border-bottom-color: #d0ccc4; }
+.light .pg-top-sep { background: #d0ccc4; }
+.light .pg-bot { border-top-color: #d0ccc4; }
+.light .col { border-left-color: #d0ccc4; }
+</style>
+</head>
+<body>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     01 — COVER
+════════════════════════════════════════════════════════════════ -->
+<section class="page" style="display:grid;grid-template-columns:280px 1fr;min-height:100vh">
+
+  <!-- Left spine -->
+  <div style="background:#080e18;padding:48px 36px;display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <div style="font-family:var(--fc);font-size:14px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.9);margin-bottom:48px">VÖRNTEC</div>
+      <div style="font-family:var(--fm);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px">Technical Case Study</div>
+      <div style="font-family:var(--fc);font-size:26px;font-weight:600;letter-spacing:.01em;color:#fff;line-height:1.2;margin-bottom:18px">Anomaly Detection<br>in Offshore Well<br>Operations</div>
+      <div style="width:32px;height:2px;background:rgba(255,255,255,.25);margin-bottom:18px"></div>
+      <div style="font-size:12px;color:rgba(255,255,255,.75);font-weight:300;line-height:1.65">AI-powered cascade detection validated against 32.8M real SCADA observations from a major offshore operator.</div>
+    </div>
+    <div>
+      <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:20px">
+        <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:12px">Document details</div>
+        <div style="display:grid;gap:8px">
+          <div style="font-size:11.5px;display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,.75);font-weight:300">Dataset scale</span><span style="color:#ffffff">32.8M observations</span></div>
+          <div style="font-size:11.5px;display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,.75);font-weight:300">Sensor channels</span><span style="color:#ffffff">24 SCADA signals</span></div>
+          <div style="font-size:11.5px;display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,.75);font-weight:300">Fault classes</span><span style="color:#ffffff">9 labelled types</span></div>
+          <div style="font-size:11.5px;display:flex;justify-content:space-between"><span style="color:rgba(255,255,255,.75);font-weight:300">Operator</span><span style="color:#ffffff">Anonymised</span></div>
+        </div>
+      </div>
+      <div style="margin-top:24px;font-family:var(--fm);font-size:7px;letter-spacing:.14em;color:rgba(255,255,255,.18);text-transform:uppercase">Confidential</div>
+    </div>
+  </div>
+
+  <!-- Right body -->
+  <div style="padding:52px var(--pad) 52px 52px;display:flex;flex-direction:column;justify-content:space-between;background:#111c2e">
+    <div>
+      <!-- Opening statement -->
+      <div style="font-size:14px;font-weight:300;color:#ffffff;line-height:1.7;max-width:520px;margin-bottom:44px;padding-bottom:44px;border-bottom:1px solid var(--rule)">
+        This document presents VÖRNTEC's validation of an AI-powered anomaly detection pipeline applied to operational SCADA telemetry from a major offshore oil and gas operator. It covers dataset composition, signal types, equipment context, processing methodology, fault classification, and quantified outcomes.
+      </div>
+
+      <!-- IO grid -->
+      <div class="g2">
+        <div>
+          <span class="ey" style="margin-bottom:14px">Inputs</span>
+          <div class="stat-row"><span class="stat-k">SCADA telemetry</span><span class="stat-v">32,872,250 observations</span></div>
+          <div class="stat-row"><span class="stat-k">Sensor channels</span><span class="stat-v">24 signals</span></div>
+          <div class="stat-row"><span class="stat-k">Signal types</span><span class="stat-v">Pressure / Temp / Flow</span></div>
+          <div class="stat-row"><span class="stat-k">Valve state variables</span><span class="stat-v">11 state variables</span></div>
+          <div class="stat-row"><span class="stat-k">Choke apertures</span><span class="stat-v">2 control variables</span></div>
+          <div class="stat-row"><span class="stat-k">Labelled fault classes</span><span class="stat-v">9 types</span></div>
+        </div>
+
+        <div class="col">
+          <span class="ey gold" style="margin-bottom:14px">Outputs</span>
+          <div style="display:grid;gap:22px">
+            <div style="padding-bottom:22px;border-bottom:1px solid var(--rule-l)">
+              <div class="kn" style="margin-bottom:4px"><span class="kn-v" style="font-size:40px;color:var(--gold)">$8M</span><span class="kn-u">/yr</span></div>
+              <div class="k-l">Recovered production value</div>
+              <div class="k-n">Per operated asset cluster at $75/bbl reference price</div>
+            </div>
+            <div>
+              <div class="kn" style="margin-bottom:4px"><span class="kn-v" style="font-size:40px;color:var(--green)">146</span><span class="kn-u">t CH₄</span></div>
+              <div class="k-l">Methane emissions avoided annually</div>
+              <div class="k-n">Via early detection and next-day intervention</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--rule-l);padding-top:14px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:11px;color:var(--ink-3);font-weight:300">vorntec.com</span>
+      <span style="font-family:var(--fm);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)">Confidential — investor and customer use only</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     02 — THE DATASET
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">02</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">The Dataset</span>
+    <span class="pg-top-sub">Origin, composition and what makes it credible</span>
+  </div>
+
+  <div class="g2" style="gap:52px">
+
+    <div>
+      <span class="ey">Origin &amp; Context</span>
+      <p class="body-text" style="margin-bottom:16px">The dataset originates from real SCADA telemetry recorded across multiple offshore oil wells operated by a major production company. Data was captured at one-minute intervals across 24 sensor channels, spanning normal operations and nine confirmed fault categories. Well identifiers are fully anonymised.</p>
+      <p class="body-text" style="margin-bottom:32px">The dataset contains real, simulated, and drawn instances. Only <strong style="font-weight:600;color:var(--ink)">real instances</strong> were used for primary model validation, ensuring no synthetic contamination of evaluation metrics.</p>
+
+      <span class="ey">Composition</span>
+      <div>
+        <div class="stat-row"><span class="stat-k">Total observations</span><span class="stat-v">32,872,250</span></div>
+        <div class="stat-row"><span class="stat-k">Normal rows (Class 0)</span><span class="stat-v">12,158,183</span></div>
+        <div class="stat-row"><span class="stat-k">Anomalous rows (Classes 1–9)</span><span class="stat-v">20,714,067</span></div>
+        <div class="stat-row"><span class="stat-k">Sensor channels</span><span class="stat-v">24</span></div>
+        <div class="stat-row"><span class="stat-k">Sampling interval</span><span class="stat-v">1 minute</span></div>
+        <div class="stat-row"><span class="stat-k">Labelled fault types</span><span class="stat-v">9</span></div>
+        <div class="stat-row"><span class="stat-k">Real labelled instances</span><span class="stat-v">1,119</span></div>
+        <div class="stat-row"><span class="stat-k">Simulated instances</span><span class="stat-v">1,089 — excluded from evaluation</span></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <span class="ey gold">Key Finding</span>
+      <div class="pull">63% of all monitored time corresponds to an active fault condition.</div>
+      <p class="body-text" style="margin-bottom:28px">The majority accumulate silently without triggering any existing alarm. Undetected faults are not the exception — they are the operational baseline of an unmonitored production system.</p>
+
+      <span class="ey" style="margin-bottom:12px">Distribution by observation count</span>
+      <div style="display:grid;gap:12px;margin-bottom:28px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+            <span style="color:var(--ink-2)">Normal Operation (Class 0)</span>
+            <span style="font-family:var(--fm);font-size:11px;color:var(--ink-3)">37.0%</span>
+          </div>
+          <div class="bar"><div class="bar-f" style="width:37%;background:var(--rule)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">
+            <span style="color:var(--ink-2)">All Fault Classes (1–9)</span>
+            <span style="font-family:var(--fm);font-size:11px;color:var(--blue);font-weight:500">63.0%</span>
+          </div>
+          <div class="bar"><div class="bar-f" style="width:63%;background:var(--blue)"></div></div>
+        </div>
+      </div>
+
+      <span class="ey muted">Note on class imbalance</span>
+      <p style="font-size:11.5px;color:#0a0a0a;font-weight:300;line-height:1.6">Extreme imbalance — up to 1:500 between rarest and most frequent fault class. Addressed via balanced evaluation sets at validation and test. Training used normal data only for the unsupervised detection layer.</p>
+    </div>
+
+  </div>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Dataset Overview</span>
+  <span class="pg-bot-n">02 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     03 — DATA TYPES & EQUIPMENT
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">03</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">Data Types &amp; Equipment</span>
+    <span class="pg-top-sub">All 24 monitored signals and their physical context</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0">
+
+    <div style="padding-right:28px">
+      <span class="ey">Physical Process Sensors</span>
+
+      <div class="grp" style="color:var(--blue)">Pressure — 10 channels</div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-PDG</span><span class="s-desc">Permanent Downhole Gauge</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-TPT</span><span class="s-desc">Tubing Pressure Transducer</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-MON-CKP</span><span class="s-desc">Upstream — production choke</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-JUS-CKP</span><span class="s-desc">Downstream — production choke</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-MON-CKGL</span><span class="s-desc">Upstream — gas-lift choke</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-JUS-CKGL</span><span class="s-desc">Downstream — gas-lift choke</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-ANULAR</span><span class="s-desc">Annular pressure</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">P-MON-SDV-P</span><span class="s-desc">Upstream — SDV production</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--blue)">PT-P</span><span class="s-desc">Production wing valve</span></div>
+      <div class="s-row" style="margin-bottom:14px"><span class="s-tag" style="color:var(--blue)">P-JUS-BS</span><span class="s-desc">Service pump downstream</span></div>
+
+      <div class="grp" style="color:var(--amber)">Temperature — 4 channels</div>
+      <div class="s-row"><span class="s-tag" style="color:var(--amber)">T-PDG</span><span class="s-desc">Downhole Gauge</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--amber)">T-TPT</span><span class="s-desc">Tubing Pressure Transducer</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--amber)">T-MON-CKP</span><span class="s-desc">Upstream — production choke</span></div>
+      <div class="s-row" style="margin-bottom:14px"><span class="s-tag" style="color:var(--amber)">T-JUS-CKP</span><span class="s-desc">Downstream — production choke</span></div>
+
+      <div class="grp" style="color:var(--green)">Flow Rates — 2 channels</div>
+      <div class="s-row"><span class="s-tag" style="color:var(--green)">QGL</span><span class="s-desc">Gas-lift injection [m³/s]</span></div>
+      <div class="s-row"><span class="s-tag" style="color:var(--green)">QBS</span><span class="s-desc">Service pump flow [m³/s]</span></div>
+    </div>
+
+    <div style="padding:0 24px;border-left:1px solid var(--rule)">
+      <span class="ey gold">Valve &amp; Actuator States</span>
+
+      <div class="grp" style="color:var(--red)">Safety Valves — 3</div>
+      <div class="v-row"><div class="v-tag" style="color:var(--red)">ESTADO-DHSV</div><div class="v-name">Downhole Safety Valve</div><div class="v-note">Unplanned closure → full shutdown + CH₄ venting</div></div>
+      <div class="v-row"><div class="v-tag" style="color:var(--red)">ESTADO-SDV-P</div><div class="v-name">Production Shutdown Valve</div><div class="v-note">Isolates the production flowline</div></div>
+      <div class="v-row" style="margin-bottom:10px"><div class="v-tag" style="color:var(--red)">ESTADO-SDV-GL</div><div class="v-name">Gas-Lift Shutdown Valve</div><div class="v-note">Cuts gas injection line</div></div>
+
+      <div class="grp" style="color:var(--blue)">Wellhead Tree — 4</div>
+      <div class="v-row"><div class="v-tag" style="color:var(--blue)">ESTADO-M1</div><div class="v-name">Production Master Valve (PMV)</div><div class="v-note">Primary production isolation</div></div>
+      <div class="v-row"><div class="v-tag" style="color:var(--blue)">ESTADO-M2</div><div class="v-name">Annulus Master Valve (AMV)</div><div class="v-note">Annulus line isolation</div></div>
+      <div class="v-row"><div class="v-tag" style="color:var(--blue)">ESTADO-W1</div><div class="v-name">Production Wing Valve (PWV)</div><div class="v-note">Production tree branch</div></div>
+      <div class="v-row" style="margin-bottom:10px"><div class="v-tag" style="color:var(--blue)">ESTADO-W2</div><div class="v-name">Annulus Wing Valve (AWV)</div><div class="v-note">Annulus tree branch</div></div>
+
+      <div class="grp" style="color:var(--ink-3)">Crossover — 2</div>
+      <div class="v-row"><div class="v-tag" style="color:var(--ink-3)">ESTADO-PXO</div><div class="v-name">Pig Crossover Valve</div><div class="v-note">Pigging operations</div></div>
+      <div class="v-row" style="margin-bottom:10px"><div class="v-tag" style="color:var(--ink-3)">ESTADO-XO</div><div class="v-name">Crossover Valve</div><div class="v-note">Line routing configuration</div></div>
+
+      <div class="grp" style="color:var(--amber)">Choke Apertures — 2</div>
+      <div class="v-row"><div class="v-tag" style="color:var(--amber)">ABER-CKP</div><div class="v-name">Production Choke [% open]</div><div class="v-note">Primary flow control — key regime variable</div></div>
+      <div class="v-row"><div class="v-tag" style="color:var(--amber)">ABER-CKGL</div><div class="v-name">Gas-Lift Choke [% open]</div><div class="v-note">Controls gas injection volume</div></div>
+    </div>
+
+    <div style="padding-left:24px;border-left:1px solid var(--rule)">
+      <span class="ey">Operating Regime Logic</span>
+
+      <div style="display:grid;gap:14px">
+        <div>
+          <div class="section-h" style="font-size:11px;text-transform:none;letter-spacing:0;margin-bottom:4px">What is a regime?</div>
+          <p style="font-size:12px;color:#0a0a0a;font-weight:300;line-height:1.65">An operating regime is the unique combination of valve states and choke settings at a given moment — defining which flowlines are active, whether gas lift is running, and how the choke is set.</p>
+        </div>
+        <div>
+          <div class="section-h" style="font-size:11px;text-transform:none;letter-spacing:0;margin-bottom:4px">Why it matters for detection</div>
+          <p style="font-size:12px;color:#0a0a0a;font-weight:300;line-height:1.65">Physical sensor ranges differ significantly across regimes. A pressure reading normal under gas-lift production may be anomalous during crossover. All normalisation is regime-conditional — ensuring anomaly detection is relative to current operating mode.</p>
+        </div>
+        <div>
+          <div class="section-h" style="font-size:11px;text-transform:none;letter-spacing:0;margin-bottom:4px">Construction</div>
+          <p style="font-size:12px;color:#0a0a0a;font-weight:300;line-height:1.65">ESTADO-* variables map to integers (0 = closed, 1 = open). ABER-* apertures are discretised to binary or ternary. The concatenated string uniquely identifies the regime. Sparse regimes (&lt;50k samples) are consolidated into a General Regime bucket, yielding approximately 11 distinct regimes.</p>
+        </div>
+      </div>
+
+      <span class="ey muted" style="margin-top:16px">Example regime string</span>
+      <div class="regime">ESTADO-M1=1, M2=0, ABER-CKP=1, CKGL=0</div>
+    </div>
+
+  </div>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Data Types &amp; Equipment</span>
+  <span class="pg-bot-n">03 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     04 — FAULT CLASSIFICATION
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">04</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">Fault Classification</span>
+    <span class="pg-top-sub">9 anomaly classes — cause, proportion and severity</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 288px;gap:48px">
+
+    <div>
+      <table class="ftbl">
+        <thead>
+          <tr>
+            <th style="width:28px">#</th>
+            <th>Fault Type</th>
+            <th style="width:130px">Proportion</th>
+            <th style="width:60px">% Time</th>
+            <th style="width:50px">Sev.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fc" style="color:var(--ink-3)">0</span></td>
+            <td><span class="fn" style="color:var(--ink-3);font-weight:400">Normal Operation</span><span class="fr">12,158,183 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:37%;background:var(--rule)"></div></div></td>
+            <td><span class="fp" style="color:var(--ink-3)">37.0%</span></td>
+            <td><span style="font-size:11px;color:var(--ink-3)">—</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">7</span></td>
+            <td><span class="fn">Scaling in PCK</span><span class="fr">7,864,945 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:100%;background:var(--amber)"></div></div></td>
+            <td><span class="fp" style="color:var(--gold)">23.9%</span></td>
+            <td><span class="bd bd-high">High</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">8</span></td>
+            <td><span class="fn">Hydrate — Production Line</span><span class="fr">4,809,035 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:61%;background:var(--red)"></div></div></td>
+            <td><span class="fp" style="color:var(--gold)">14.6%</span></td>
+            <td><span class="bd bd-crit">Crit</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">4</span></td>
+            <td><span class="fn">Flow Instability</span><span class="fr">3,689,683 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:47%;background:var(--amber)"></div></div></td>
+            <td><span class="fp">11.2%</span></td>
+            <td><span class="bd bd-med">Med</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">9</span></td>
+            <td><span class="fn">Hydrate — Service Line</span><span class="fr">2,635,372 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:34%;background:var(--amber)"></div></div></td>
+            <td><span class="fp" style="color:var(--gold)">8.0%</span></td>
+            <td><span class="bd bd-high">High</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">3</span></td>
+            <td><span class="fn">Severe Slugging</span><span class="fr">684,352 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:9%;background:var(--red)"></div></div></td>
+            <td><span class="fp">2.1%</span></td>
+            <td><span class="bd bd-crit">Crit</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">5</span></td>
+            <td><span class="fn">Rapid Productivity Loss</span><span class="fr">439,408 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:5.6%;background:var(--red)"></div></div></td>
+            <td><span class="fp">1.3%</span></td>
+            <td><span class="bd bd-high">High</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">2</span></td>
+            <td><span class="fn">Spurious DHSV Closure</span><span class="fr">277,001 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:3.4%;background:var(--red)"></div></div></td>
+            <td><span class="fp">0.8%</span></td>
+            <td><span class="bd bd-crit">Crit</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">1</span></td>
+            <td><span class="fn">Abrupt BSW Increase</span><span class="fr">236,794 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:3%;background:var(--amber)"></div></div></td>
+            <td><span class="fp">0.7%</span></td>
+            <td><span class="bd bd-med">Med</span></td>
+          </tr>
+          <tr>
+            <td><span class="fc">6</span></td>
+            <td><span class="fn">Quick PCK Restriction</span><span class="fr">77,477 rows</span></td>
+            <td><div class="bar" style="margin-top:0"><div class="bar-f" style="width:1%;background:var(--amber)"></div></div></td>
+            <td><span class="fp">0.2%</span></td>
+            <td><span class="bd bd-med">Med</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="border-left:1px solid var(--rule);padding-left:28px">
+      <span class="ey" style="margin-bottom:10px">Fault Descriptions</span>
+      <div style="display:grid;gap:0">
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--amber);margin-bottom:2px">7 — Scaling in PCK</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Mineral deposits progressively narrow choke bore. Throughput declines gradually — undetected for weeks without monitoring.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--red);margin-bottom:2px">8 — Hydrate — Production Line</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Gas/water crystals block the flowline. Full production loss; clearing requires blowdown with CH₄ venting.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--amber);margin-bottom:2px">4 — Flow Instability</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Irregular multi-phase flow. Reduces efficiency; known precursor to severe slugging events.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--amber);margin-bottom:2px">9 — Hydrate — Service Line</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Blockage in auxiliary lines. Impairs chemical injection and support operations.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--red);margin-bottom:2px">3 — Severe Slugging</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Large periodic pressure oscillations in the riser. Equipment trips and accelerated mechanical wear.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--red);margin-bottom:2px">5 — Rapid Productivity Loss</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Well underperforms at unchanged choke settings. Indicates reservoir change or internal restriction.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--red);margin-bottom:2px">2 — Spurious DHSV Closure</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Safety valve closes without command. Full shutdown; controlled blowdown required.</div></div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--rule-l)"><div style="font-size:10.5px;font-weight:600;color:var(--amber);margin-bottom:2px">1 — Abrupt BSW Increase</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Sudden rise in water/sediment fraction. Degrades fluid quality; precursor to damage.</div></div>
+        <div style="padding:8px 0"><div style="font-size:10.5px;font-weight:600;color:var(--amber);margin-bottom:2px">6 — Quick PCK Restriction</div><div style="font-size:11px;color:#0a0a0a;font-weight:300;line-height:1.55">Abrupt choke closure creates strong pressure and flow transients across the system.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Fault Classification — Classes 0–9</span>
+  <span class="pg-bot-n">04 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     05 — PROCESSING METHODOLOGY
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">05</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">Processing Methodology</span>
+    <span class="pg-top-sub">From raw SCADA telemetry to anomaly signal</span>
+  </div>
+
+  <div class="g2" style="gap:16px">
+    <div class="step bl">
+      <div class="step-n">01</div>
+      <div class="step-t">Temporal Ingest &amp; Split</div>
+      <div class="step-b">Chronological ordering maintained throughout. Strict train / val / test / holdout split with no data leakage. Training uses normal data only. Val and test sets are 50/50 balanced across all fault classes for unbiased evaluation.</div>
+      <div class="step-tags"><span class="bd bd-blue">Zero leakage</span><span class="bd bd-blue">Chronological order</span></div>
+    </div>
+    <div class="step bl">
+      <div class="step-n">02</div>
+      <div class="step-t">Regime Classification</div>
+      <div class="step-b">Valve states (ESTADO-*) and choke apertures (ABER-*) are discretised and concatenated into a per-observation regime string. Regimes with fewer than 50,000 samples are consolidated into a General Regime bucket, yielding approximately 11 distinct regimes.</div>
+      <div class="step-tags"><span class="bd bd-blue">ESTADO-* + ABER-*</span><span class="bd bd-blue">~11 final regimes</span></div>
+    </div>
+    <div class="step gd">
+      <div class="step-n">03</div>
+      <div class="step-t">NaN Handling</div>
+      <div class="step-b">Forward-fill then backward-fill per channel. Regime variables filled with mode or zero. Physical sensor variables imputed using per-regime medians from training data. Regime and ops variables are treated entirely independently throughout.</div>
+      <div class="step-tags"><span class="bd bd-gold">Forward / backward fill</span><span class="bd bd-gold">Per-regime imputation</span></div>
+    </div>
+    <div class="step gd">
+      <div class="step-n">04</div>
+      <div class="step-t">Regime-Aware Normalisation</div>
+      <div class="step-b">Physical sensors normalised as (x − μᵣ) / σᵣ, statistics computed from normal training observations within each regime only. Global fallback for sparse regimes. Regime variables (discrete states, apertures) are never normalised.</div>
+      <div class="step-tags"><span class="bd bd-gold">μ/σ from train-normal</span><span class="bd bd-gold">Regime-conditional</span></div>
+    </div>
+    <div class="step gr">
+      <div class="step-n">05</div>
+      <div class="step-t">MinMax Scaling + Outlier Capping</div>
+      <div class="step-b">Physical sensors scaled to [0, 1] using MinMaxScaler fitted on training data only. Values capped at the 1st–99th training percentile, suppressing extreme sensor transients that would otherwise inflate anomaly scores.</div>
+      <div class="step-tags"><span class="bd bd-green">Fit on train only</span><span class="bd bd-green">1st–99th percentile cap</span></div>
+    </div>
+    <div class="step gr">
+      <div class="step-n">06</div>
+      <div class="step-t">Feature Engineering</div>
+      <div class="step-b">Derived features computed after all normalisation: per-channel rate-of-change (delta), cross-sensor pressure differentials, and rolling window statistics. Applied only to validated ops variables with no remaining NaN values.</div>
+      <div class="step-tags"><span class="bd bd-green">Deltas</span><span class="bd bd-green">Pressure ratios</span><span class="bd bd-green">Rolling stats</span></div>
+    </div>
+  </div>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Data Processing Pipeline</span>
+  <span class="pg-bot-n">05 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     06 — DETECTION ARCHITECTURE
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">06</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">Detection Architecture</span>
+    <span class="pg-top-sub">Three-layer cascade — detection decoupled from classification</span>
+  </div>
+
+  <p class="body-text" style="max-width:620px;margin-bottom:32px;color:#dde0e6">The system separates anomaly <em>detection</em> from fault <em>annotation</em> by design. Detection (Layers 1–2) requires no labelled fault data and can be deployed immediately with any operator. Annotation (Layer 3) is an optional enrichment layer that improves progressively as labelled fault history accumulates.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:0;align-items:stretch;margin-bottom:24px">
+
+    <div class="arch l1">
+      <div class="arch-ln">LAYER 01</div>
+      <div class="arch-h">Detect</div>
+      <div class="arch-s">Statistical + Isolation Forest</div>
+      <div class="arch-tl">"Identify what does not look normal"</div>
+      <div class="arch-b">Flags deviations from the trained baseline using an Isolation Forest — a model that scores observations by how easily they can be isolated from the normal distribution. Short path length = anomalous. Operates entirely unsupervised with no fault labels required.</div>
+      <div class="arch-d">
+        <div class="arch-dr"><span class="arch-dk">DATA REQ.</span><span class="arch-dv">Normal operation only</span></div>
+        <div class="arch-dr"><span class="arch-dk">OUTPUT</span><span class="arch-dv">Anomaly score [0 → 1]</span></div>
+        <div class="arch-dr"><span class="arch-dk">THRESHOLD</span><span class="arch-dv">Calibrated on validation set</span></div>
+        <div class="arch-dr"><span class="arch-dk">KEY BENEFIT</span><span class="arch-dv hi">Zero fault labels needed</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;padding:0 2px">→</div>
+
+    <div class="arch l2">
+      <div class="arch-ln">LAYER 02</div>
+      <div class="arch-h">Classify</div>
+      <div class="arch-s">Supervised Annotation</div>
+      <div class="arch-tl">"Name the fault type"</div>
+      <div class="arch-b">Confirmed anomalies are forwarded to a supervised layer that assigns a specific fault class (1–9) and confidence score using historical incident labels. Decision Tree and Logistic Regression — interpretable, auditable, and fast.</div>
+      <div class="arch-d">
+        <div class="arch-dr"><span class="arch-dk">DATA REQ.</span><span class="arch-dv">Historical labelled incidents</span></div>
+        <div class="arch-dr"><span class="arch-dk">OUTPUT</span><span class="arch-dv">Fault class + confidence</span></div>
+        <div class="arch-dr"><span class="arch-dk">MODELS</span><span class="arch-dv">Decision Tree + Log. Regression</span></div>
+        <div class="arch-dr"><span class="arch-dk">KEY BENEFIT</span><span class="arch-dv hi">Improves over time</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:center;color:var(--rule);font-size:20px;padding:0 2px">→</div>
+
+    <div class="arch l3">
+      <div class="arch-ln">LAYER 03</div>
+      <div class="arch-h">Alert</div>
+      <div class="arch-s">Operator Notification</div>
+      <div class="arch-tl">"Right information, right time"</div>
+      <div class="arch-b">A prioritised alert is delivered with fault type, anomaly score, affected sensor channels, and recommended action window. Integrates with SCADA dashboards, Microsoft Teams, and REST APIs. Designed to minimise alarm fatigue.</div>
+      <div class="arch-d">
+        <div class="arch-dr"><span class="arch-dk">CONTENT</span><span class="arch-dv">Fault class + severity + channels</span></div>
+        <div class="arch-dr"><span class="arch-dk">TIMING</span><span class="arch-dv">Next-day intervention window</span></div>
+        <div class="arch-dr"><span class="arch-dk">INTEGRATION</span><span class="arch-dv">SCADA / OPC-UA / REST API</span></div>
+        <div class="arch-dr"><span class="arch-dk">KEY BENEFIT</span><span class="arch-dv hi">No false-alarm fatigue</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="padding:11px 16px;background:var(--paper);border:1px solid var(--rule);display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:2px">
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--ink-3)">SCADA Data In</span>
+    <span style="color:var(--rule-l);margin:0 8px">→</span>
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--ink-3)">Regime Classification</span>
+    <span style="color:var(--rule-l);margin:0 8px">→</span>
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--blue)">L1 Statistical Filter</span>
+    <span style="color:var(--rule-l);margin:0 8px">→</span>
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--blue)">L2 Isolation Forest</span>
+    <span style="color:var(--rule-l);margin:0 8px">→</span>
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--gold)">L3 Supervised Annotation</span>
+    <span style="color:var(--rule-l);margin:0 8px">→</span>
+    <span style="font-family:var(--fm);font-size:8.5px;color:var(--green)">Operator Alert Out</span>
+  </div>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Cascade Detection Architecture</span>
+  <span class="pg-bot-n">06 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     07 — VALIDATED OUTCOMES
+════════════════════════════════════════════════════════════════ -->
+<section class="page light" style="padding-bottom:56px">
+<div class="w">
+  <div class="pg-top">
+    <span class="pg-top-n">07</span>
+    <div class="pg-top-sep"></div>
+    <span class="pg-top-title">Validated Outcomes</span>
+    <span class="pg-top-sub">Impact estimated from observed fault distribution and industry loss rates</span>
+  </div>
+
+  <div class="g3" style="margin-bottom:36px;gap:0;border:1px solid var(--rule)">
+    <div style="padding:22px 20px;border-right:1px solid var(--rule);border-top:2px solid var(--gold)">
+      <div class="kn" style="margin-bottom:4px"><span class="kn-v" style="font-size:40px;color:var(--gold)">$8M</span><span class="kn-u">/yr</span></div>
+      <div class="k-l">Recovered production value</div>
+      <div class="k-n">Annual recovery per operated asset cluster at $75/bbl, 75% same-day intervention, based on validated fault proportions and industry production loss benchmarks.</div>
+    </div>
+    <div style="padding:22px 20px;border-right:1px solid var(--rule);border-top:2px solid var(--green)">
+      <div class="kn" style="margin-bottom:4px"><span class="kn-v" style="font-size:40px;color:var(--green)">146</span><span class="kn-u">t CH₄</span></div>
+      <div class="k-l">Methane emissions avoided annually</div>
+      <div class="k-n">Prevented by early detection of hydrate blockages, spurious DHSV closures, and slugging events that would otherwise require blowdown venting.</div>
+    </div>
+    <div style="padding:22px 20px;border-top:2px solid var(--blue)">
+      <div class="kn" style="margin-bottom:4px"><span class="kn-v" style="font-size:40px;color:var(--blue)">75</span><span class="kn-u">%</span></div>
+      <div class="k-l">Same-day fault resolution</div>
+      <div class="k-n">Baseline modelling assumption: 75% of detected faults addressed within 24 hours of alert generation, preventing cumulative production loss from compounding.</div>
+    </div>
+  </div>
+
+  <span class="ey" style="margin-bottom:10px">Fault-level impact breakdown</span>
+  <table class="itbl">
+    <thead>
+      <tr>
+        <th>Fault Type</th>
+        <th style="width:76px">% Time</th>
+        <th>Primary Loss Mechanism</th>
+        <th style="width:112px">Est. Value</th>
+        <th style="width:58px">CH₄</th>
+        <th style="width:54px">Sev.</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:500;font-size:12.5px">Scaling in PCK</td>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--gold);font-weight:500">23.93%</td>
+        <td style="color:#0a0a0a;font-size:11.5px;font-weight:300">Gradual throughput loss via progressive choke narrowing</td>
+        <td style="font-family:var(--fm);font-size:11px">$4.2M</td>
+        <td><span class="bd bd-low">Low</span></td>
+        <td><span class="bd bd-high">High</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;font-size:12.5px">Hydrate — Production Line</td>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--gold);font-weight:500">14.63%</td>
+        <td style="color:#0a0a0a;font-size:11.5px;font-weight:300">Full blockage; production loss + CH₄ blowdown required</td>
+        <td style="font-family:var(--fm);font-size:11px">$2.1M + 82t</td>
+        <td><span class="bd bd-crit">Crit</span></td>
+        <td><span class="bd bd-crit">Crit</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;font-size:12.5px">Flow Instability</td>
+        <td style="font-family:var(--fm);font-size:11px">11.22%</td>
+        <td style="color:#0a0a0a;font-size:11.5px;font-weight:300">Efficiency degradation and accelerated equipment wear</td>
+        <td style="font-family:var(--fm);font-size:11px">$0.9M</td>
+        <td><span class="bd bd-low">Low</span></td>
+        <td><span class="bd bd-med">Med</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;font-size:12.5px">Hydrate — Service Line</td>
+        <td style="font-family:var(--fm);font-size:11px;color:var(--gold);font-weight:500">8.02%</td>
+        <td style="color:#0a0a0a;font-size:11.5px;font-weight:300">Indirect impact: injection and support operations disrupted</td>
+        <td style="font-family:var(--fm);font-size:11px">$0.4M + 38t</td>
+        <td><span class="bd bd-high">High</span></td>
+        <td><span class="bd bd-high">High</span></td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;font-size:12.5px">Spurious DHSV Closure</td>
+        <td style="font-family:var(--fm);font-size:11px">0.84%</td>
+        <td style="color:#0a0a0a;font-size:11.5px;font-weight:300">Unplanned shut-in; controlled depressurisation required</td>
+        <td style="font-family:var(--fm);font-size:11px">$0.3M + 26t</td>
+        <td><span class="bd bd-crit">Crit</span></td>
+        <td><span class="bd bd-crit">Crit</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11px;color:#0a0a0a;font-weight:300;margin-top:10px;line-height:1.5">Estimates based on observed fault proportions and published offshore production loss rates at $75/bbl. Figures represent order-of-magnitude illustration, not contractual projections.</p>
+</div>
+<div class="pg-bot">
+  <span class="pg-bot-wm">VÖRNTEC</span>
+  <span class="pg-bot-label">Outcomes — Economic &amp; Emissions Impact</span>
+  <span class="pg-bot-n">07 / 08</span>
+</div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════════
+     08 — BACK COVER
+════════════════════════════════════════════════════════════════ -->
+<section class="page" style="background:#080e18;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh">
+  <div style="text-align:center;max-width:480px;padding:0 40px">
+    <div style="font-family:var(--fc);font-size:48px;font-weight:600;letter-spacing:.06em;color:#fff;line-height:1;margin-bottom:10px">VÖRNTEC</div>
+    <div style="width:36px;height:1px;background:rgba(255,255,255,.25);margin:0 auto 16px"></div>
+    <div style="font-size:13px;font-style:italic;color:rgba(255,255,255,.45);font-weight:300;margin-bottom:6px">AI-Powered SCADA Anomaly Detection</div>
+    <div style="font-family:var(--fm);font-size:10.5px;color:rgba(255,255,255,.3);letter-spacing:.08em;margin-bottom:48px">vorntec.com</div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);margin-bottom:40px">
+      <div style="padding:16px 10px;text-align:center;background:rgba(255,255,255,.04)">
+        <div style="font-family:var(--fc);font-size:19px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:5px">32.8M</div>
+        <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase">Observations</div>
+      </div>
+      <div style="padding:16px 10px;text-align:center;background:rgba(255,255,255,.04)">
+        <div style="font-family:var(--fc);font-size:19px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:5px">9</div>
+        <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase">Fault Classes</div>
+      </div>
+      <div style="padding:16px 10px;text-align:center;background:rgba(255,255,255,.04)">
+        <div style="font-family:var(--fc);font-size:19px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:5px">$8M</div>
+        <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase">Recoverable /yr</div>
+      </div>
+      <div style="padding:16px 10px;text-align:center;background:rgba(255,255,255,.04)">
+        <div style="font-family:var(--fc);font-size:19px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:5px">146t</div>
+        <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.1em;color:rgba(255,255,255,.25);text-transform:uppercase">CH₄ Avoided</div>
+      </div>
+    </div>
+
+    <div style="font-family:var(--fm);font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.15)">Confidential — for investor and customer use only</div>
+  </div>
+</section>
+
+</body>
+</html>
